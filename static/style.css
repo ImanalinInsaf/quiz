@@ -1,0 +1,118 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+/* карточка */
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* центр */
+.center {
+    text-align: center;
+}
+
+/* инпуты */
+input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+/* кнопка */
+button, .btn {
+    background: #2c7be5;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    background: #1a5fd1;
+}
+
+/* таблица */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #f1f3f5;
+}
+
+.text-muted {
+    color: #666;
+    margin-bottom: 20px;
+}
+.option {
+    display: block;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border: 2px solid #cfd6e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.option input {
+    display: none;
+}
+
+.option-text {
+    font-size: 16px;
+}
+
+/* hover */
+.option:hover {
+    border-color: #2c7be5;
+    background: #f0f6ff;
+}
+
+/* выбранный вариант */
+.option:has(input:checked) {
+    background: #e7f0ff;
+    border: 3px solid #2c7be5;
+}
+
+.option:has(input:checked) .option-text {
+    font-weight: bold;
+    color: #1a5fd1;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #cfd6e0;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    background: white;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #2c7be5;
+    outline: none;
+}

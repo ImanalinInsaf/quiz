@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>Начать квиз</h1>
+
+    <form method="POST" action="/start">
+
+        <input name="full_name" placeholder="ФИО" required>
+<input name="employee_id"
+       placeholder="ID сотрудника"
+       pattern="\d{6}"
+       title="Введите ровно 6 цифр"
+       maxlength="6"
+       required>
+
+<select name="department" required>
+    <option value="" disabled selected>Выберите отдел</option>
+
+    <option>Airport Operation</option>
+    <option>Aviation Fuel</option>
+    <option>Aviation Marketing & Sales</option>
+    <option>Aviation Security</option>
+    <option>Cargo Handling Operations</option>
+    <option>Commercial Department</option>
+    <option>Corporate Communications</option>
+    <option>Executive Office</option>
+    <option>Finance</option>
+    <option>Flight Safety</option>
+    <option>Ground Handling & Hangar Complex</option>
+    <option>Human Resources</option>
+    <option>Integrated Management Systems</option>
+    <option>Internal Affairs</option>
+    <option>Internal Audit, Risk Management & Compliance</option>
+    <option>Landside Operations</option>
+    <option>Legal</option>
+    <option>Procurement</option>
+    <option>Project Management Office</option>
+    <option>Technical</option>
+    <option>Management</option>
+
+</select>
+        <button type="submit">Начать</button>
+
+    </form>
+
+</div>
+
+<!-- таблица результатов -->
+<div class="card">
+
+    <h2>Прошедшие тест</h2>
+
+    <table>
+        <tr>
+            <th>ФИО</th>
+            <th>Отдел</th>
+            <th>Результат</th>
+            <th>Время</th>
+        </tr>
+
+        {% for r in rows %}
+        <tr>
+            <td>{{ r.full_name }}</td>
+            <td>{{ r.department }}</td>
+            <td>{{ r.score }}/{{ r.total }}</td>
+            <td>{{ r.passed_at }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}
